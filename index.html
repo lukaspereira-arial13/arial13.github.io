@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arial 13 — Edição Diária</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #111111;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    /* Cabeçalho do Jornal */
+    header {
+      text-align: center;
+      border-bottom: 3px solid #111111;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .jornal-titulo {
+      color: #cc0000;
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .jornal-subtitulo {
+      color: #cc0000;
+      font-size: 14px;
+      font-weight: bold;
+      margin-top: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Barra de Expediente / Data / Pix */
+    .barra-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid #111111;
+      border-bottom: 1px solid #111111;
+      padding: 6px 4px;
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .box-pix {
+      background-color: #f9f9f9;
+      border: 1px dashed #cc0000;
+      padding: 3px 8px;
+      color: #111111;
+      font-weight: normal;
+      text-transform: none;
+    }
+
+    .box-pix strong {
+      color: #cc0000;
+    }
+
+    .btn-copiar {
+      background: #cc0000;
+      color: #ffffff;
+      border: none;
+      padding: 2px 6px;
+      font-size: 11px;
+      cursor: pointer;
+      margin-left: 4px;
+      font-weight: bold;
+    }
+
+    .btn-copiar:hover {
+      background: #990000;
+    }
+
+    /* Grade Principal (3 Colunas estilo impresso) */
+    .grid-jornal {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1fr;
+      gap: 20px;
+    }
+
+    .coluna {
+      border-right: 1px solid #cccccc;
+      padding-right: 18px;
+    }
+
+    .coluna:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    /* Seções e Editorias */
+    .secao {
+      margin-bottom: 22px;
+    }
+
+    .secao-titulo {
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 2px solid #111111;
+      padding-bottom: 3px;
+      margin-bottom: 10px;
+      color: #111111;
+    }
+
+    /* Manchetes */
+    .manchete-principal {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #dddddd;
+    }
+
+    .manchete-principal a {
+      font-size: 24px;
+      font-weight: bold;
+      color: #111111;
+      text-decoration: none;
+      line-height: 1.15;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .manchete-principal a:hover {
+      color: #cc0000;
+      text-decoration: underline;
+    }
+
+    .lista-noticias {
+      list-style: none;
+    }
+
+    .lista-noticias li {
+      margin-bottom: 11px;
+      padding-bottom: 9px;
+      border-bottom: 1px dotted #cccccc;
+    }
+
+    .lista-noticias li:last-child {
+      border-bottom: none;
+    }
+
+    .lista-noticias a {
+      color: #111111;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .lista-noticias a:hover {
+      color: #cc0000;
+      text-decoration: underline;
+    }
+
+    .fonte {
+      display: block;
+      font-size: 11px;
+      color: #666666;
+      margin-top: 2px;
+    }
+
+    /* Prints de Redes Sociais */
+    .card-print {
+      border: 1px solid #cccccc;
+      padding: 8px;
+      margin-bottom: 14px;
+      background-color: #fafafa;
+    }
+
+    .card-print img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #e0e0e0;
+      margin-bottom: 6px;
+    }
+
+    .legenda-print {
+      font-size: 11.5px;
+      color: #333333;
+      font-style: italic;
+    }
+
+    /* Quadro de Classificados */
+    .quadro-classificados {
+      border: 2px solid #111111;
+      padding: 12px;
+      background-color: #ffffff;
+    }
+
+    .quadro-classificados h3 {
+      text-align: center;
+      font-size: 14px;
+      text-transform: uppercase;
+      border-bottom: 1px solid #111111;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .anuncio-item {
+      border-bottom: 1px dashed #999999;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .anuncio-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .btn-classificados {
+      display: block;
+      text-align: center;
+      background-color: #111111;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px;
+      margin-top: 10px;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-classificados:hover {
+      background-color: #cc0000;
+    }
+
+    /* Rodapé */
+    footer {
+      margin-top: 30px;
+      padding-top: 10px;
+      border-top: 2px solid #111111;
+      text-align: center;
+      font-size: 11px;
+      color: #555555;
+    }
+
+    /* Adaptação para Celular */
+    @media (max-width: 820px) {
+      .grid-jornal {
+        grid-template-columns: 1fr;
+      }
+      .coluna {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 2px solid #111111;
+        padding-bottom: 16px;
+      }
+      .barra-info {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 class="jornal-titulo">ARIAL 13</h1>
+    <p class="jornal-subtitulo">O essencial do dia, sem ruído e sem algoritmos.</p>
+
+    <div class="barra-info">
+      <span>Ano I • Mês I • Edição nº 1</span>
+      <span>Sexta-feira, 11 de dezembro de 2026</span>
+      <div class="box-pix">
+        Apoie via Pix: <strong id="chave-pix">arial13@gmail.com</strong>
+        <button class="btn-copiar" onclick="copiarPix()">Copiar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid-jornal">
+
+    <!-- COLUNA 1: POLÍTICA NACIONAL & GEOPOLÍTICA -->
+    <div class="coluna">
+      <section class="secao">
+        <h2 class="secao-titulo">Política Nacional</h2>
+
+        <article class="manchete-principal">
+          <a href="https://exemplo.com" target="_blank" rel="noopener">
+            Manchete principal do dia em Brasília ganha destaque na primeira página
+          </a>
+          <p>Linha fina opcional com um resumo direto de uma ou duas frases situando o leitor sobre o fato mais relevante da edição.</p>
+          <span class="fonte">Fonte: Portal Exemplo • 07h30</span>
+        </article>
+
+        <ul class="lista-noticias">
+          <li>
+            <a href="https://exemplo.com" target="_blank" rel="noopener">Segunda notícia relevante do cenário político e econômico nacional</a>
+            <span class="fonte">Fonte: Jornal Exemplo</span>
+          </li>
+          <li>
+            <a href="https://exemplo.com" target="_blank" rel="noopener">Decisão no Congresso movimenta bastidores e pauta da próxima semana</a>
+            <span class="fonte">Fonte: Agência Exemplo</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="secao">
+        <h2 class="secao-titulo">Geopolítica</h2>
+        <ul class="lista-noticias">
+          <li>
+            <a href="https://exemplo.com" target="_blank" rel="noopener">Tensão comercial entre potências redefine rotas e acordos estratégicos</a>
+            <span class="fonte">Fonte: Imprensa Internacional</span>
+          </li>
+          <li>
+            <a href="https://exemplo.com" target="_blank" rel="noopener">Análise: o impacto das eleições europeias no tabuleiro energético</a>
+            <span class="fonte">Fonte: Revista Exemplo</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="secao">
+        <h2 class="secao-titulo">Esportes</h2>
+        <ul class="lista-noticias">
+          <li>
+            <a href="https://exemplo.com" target="_blank" rel="noopener">Resumo da rodada, movimentações do mercado da bola e destaques do dia</a>
+            <span class="fonte">Fonte: Caderno Esportivo</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- COLUNA 2: TECNOLOGIA, GEEK & REPERCUSSÃO (PRINTS) -->
+    <div class="coluna">
+      <section class="secao">
+        <h2 class="secao-titulo">Tecnologia &amp; Geek</h2>
+        <ul class="lista-noticias">
+          <li>
+            <a href="https://exemplo.com" target="_blank" rel="noopener">Novo modelo de IA promete rodar localmente com metade da memória</a>
+            <span class="fonte">Fonte: Tech News</span>
+          </li>
+          <li>
+            <a href="https://exemplo.com" target="_blank" rel="noopener">Estúdio anuncia adaptação de clássico da ficção científica para 2027</a>
+            <span class="fonte">Fonte: Cultura Nerd</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="secao">
+        <h2 class="secao-titulo">Recortes da Rede (Prints)</h2>
+
+        <!-- Exemplo de card de print -->
+        <div class="card-print">
+          <!-- Substitua o src pelo link da imagem do print -->
+          <img src="https://placehold.co/400x260/eeeeee/333333?text=Print+de+Rede+Social" alt="Print destaque do dia">
+          <p class="legenda-print">Registro da publicação que dominou os comentários nas redes hoje cedo.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- COLUNA 3: CLASSIFICADOS (LOVABLE) -->
+    <div class="coluna">
+      <aside class="quadro-classificados">
+        <h3>Classificados</h3>
+
+        <div class="anuncio-item">
+          <strong>OPORTUNIDADE TECH:</strong> Seleção diária de gadgets, livros e achados com desconto real verificados pela redação.
+        </div>
+
+        <div class="anuncio-item">
+          <strong>ACHADOS DO DIA:</strong> Ofertas relâmpago selecionadas na Shopee, Amazon e Mercado Livre.
+        </div>
+
+        <!-- Coloque o link da sua página da Lovable no href abaixo -->
+        <a href="https://ofertaarretada.lovable.app" target="_blank" rel="noopener" class="btn-classificados">
+          Ver todos os classificados →
+        </a>
+      </aside>
+    </div>
+
+  </main>
+
+  <footer>
+    <strong>ARIAL 13</strong> — Indexador editorial independente. Os links direcionam para os veículos originais. • Chave Pix: arial13@gmail.com
+  </footer>
+
+  <script>
+    function copiarPix() {
+      const chave = document.getElementById('chave-pix').innerText;
+      navigator.clipboard.writeText(chave).then(() => {
+        const btn = document.querySelector('.btn-copiar');
+        btn.innerText = 'Copiado!';
+        setTimeout(() => btn.innerText = 'Copiar', 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
